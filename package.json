@@ -1,0 +1,19 @@
+{
+  "name": "11-socket-conversacion",
+  "version": "1.0.0",
+  "description": "",
+  "main": "models/servidor.js",
+  "scripts": {
+    "start": "node models/servidor",
+    "dev":"node --watch models/servidor"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv-expand": "^1000.0.0",
+    "express": "^5.3.0",
+    "socket.io": "^4.8.4"
+  }
+}
