@@ -16,13 +16,15 @@ objES.on('connection', (cliente) =>{
         cliente.join(fichaUsuario.sala);
         listado.agregarPersona(cliente.id,fichaUsuario.apodo,fichaUsuario.sala);        
         cliente.broadcast.to(fichaUsuario.sala).emit('listar-usuarios',listado.obtenerPersonasPorSala(fichaUsuario.sala));
+        cliente.broadcast.to(fichaUsuario.sala).emit('enviar-mensaje', crearMensaje('Admin',`${fichaUsuario.apodo} se unió a la conversación.`));
         callback(listado.obtenerPersonasPorSala(fichaUsuario.sala));
     });
 
-    cliente.on("enviar-mensaje",(ficha)=>{
+    cliente.on("enviar-mensaje",(ficha,callback)=>{
         const fichaPersona=listado.obtenerFichaPersona(cliente.id);
         const fichaMensaje=crearMensaje(fichaPersona.apodo,ficha.mensaje);
         cliente.broadcast.to(fichaPersona.sala).emit('enviar-mensaje',fichaMensaje);
+        callback(fichaMensaje);
     });
 
     cliente.on("disconnect",()=>{
